@@ -1,10 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// Commit 1: Creación de la estructura inicial del proyecto y clase Nodo.
+// Descripción técnica:
+// Se crea la estructura inicial de la solución y el espacio de nombres
+// MiListaEnlazada. La clase Nodo guarda un dato entero y una referencia
+// al siguiente nodo de la lista.
+using System;
 
-namespace ListaEnlazada.Logica
+namespace EDD_ListaEnlazada_Victor_Manuel_Cortes_Benitez
 {
-    internal class Nodo
+    public class Nodo
     {
+        // Campos
+        public int Dato;
+        public Nodo Siguiente;
+
+        // Constructor
+        public Nodo(int dato)
+        {
+            Dato = dato;
+            Siguiente = null;
+        }
     }
 }
