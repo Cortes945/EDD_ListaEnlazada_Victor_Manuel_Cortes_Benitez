@@ -281,5 +281,192 @@ namespace EDD_ListaEnlazada_Victor_Manuel_Cortes_Benitez
 
             return posiciones;
         }
+
+
+
+        // Elimina la primera aparición de un valor.
+        public bool EliminarPorValor(int dato)
+        {
+            if (_inicio == null)
+                return false;
+
+            if (_inicio.Dato == dato)
+            {
+                _inicio = _inicio.Siguiente;
+                _cantidad--;
+
+                if (_inicio == null)
+                    _fin = null;
+
+                return true;
+            }
+
+            Nodo actual = _inicio;
+
+            while (actual.Siguiente != null)
+            {
+                if (actual.Siguiente.Dato == dato)
+                {
+                    actual.Siguiente = actual.Siguiente.Siguiente;
+
+                    if (actual.Siguiente == null)
+                        _fin = actual;
+
+                    _cantidad--;
+                    return true;
+                }
+
+                actual = actual.Siguiente;
+            }
+
+            return false;
+        }
+
+
+        // Modifica el dato almacenado en una posición.
+        public void Cambiar(int posicion, int nuevoDato)
+        {
+            if (posicion < 0 || posicion >= _cantidad)
+                throw new Exception("La posición no es válida");
+
+            Nodo actual = _inicio;
+
+            for (int i = 0; i < posicion; i++)
+            {
+                actual = actual.Siguiente;
+            }
+
+            actual.Dato = nuevoDato;
+        }
+
+
+
+
+        // Genera una cantidad determinada de números aleatorios.
+        public void Llenar(int cantidad)
+        {
+            if (cantidad < 0)
+                throw new Exception("La cantidad no puede ser negativa");
+
+            _inicio = null;
+            _fin = null;
+            _cantidad = 0;
+
+            Random aleatorio = new Random();
+
+            for (int i = 0; i < cantidad; i++)
+            {
+                Agregar(aleatorio.Next(1, 1000000));
+            }
+        }
+
+
+
+
+        // Commit 5: Ordenamiento Burbuja.
+        public void OrdenarBurbuja()
+        {
+            if (_inicio == null || _inicio.Siguiente == null)
+                return;
+
+            bool intercambio;
+
+            do
+            {
+                intercambio = false;
+                Nodo actual = _inicio;
+
+                while (actual.Siguiente != null)
+                {
+                    if (actual.Dato > actual.Siguiente.Dato)
+                    {
+                        int temporal = actual.Dato;
+                        actual.Dato = actual.Siguiente.Dato;
+                        actual.Siguiente.Dato = temporal;
+
+                        intercambio = true;
+                    }
+
+                    actual = actual.Siguiente;
+                }
+
+            } while (intercambio);
+        }
+
+
+
+        // Commit 5: Ordenamiento por Selección.
+        public void OrdenarSeleccion()
+        {
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo menor = actual;
+                Nodo siguiente = actual.Siguiente;
+
+                while (siguiente != null)
+                {
+                    if (siguiente.Dato < menor.Dato)
+                    {
+                        menor = siguiente;
+                    }
+
+                    siguiente = siguiente.Siguiente;
+                }
+
+                if (menor != actual)
+                {
+                    int temporal = actual.Dato;
+                    actual.Dato = menor.Dato;
+                    menor.Dato = temporal;
+                }
+
+                actual = actual.Siguiente;
+            }
+        }
+
+
+
+        // Commit 5: Ordenamiento por Inserción.
+        public void OrdenarInsercion()
+        {
+            Nodo ordenada = null;
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo siguiente = actual.Siguiente;
+
+                if (ordenada == null || actual.Dato < ordenada.Dato)
+                {
+                    actual.Siguiente = ordenada;
+                    ordenada = actual;
+                }
+                else
+                {
+                    Nodo auxiliar = ordenada;
+
+                    while (auxiliar.Siguiente != null &&
+                           auxiliar.Siguiente.Dato <= actual.Dato)
+                    {
+                        auxiliar = auxiliar.Siguiente;
+                    }
+
+                    actual.Siguiente = auxiliar.Siguiente;
+                    auxiliar.Siguiente = actual;
+                }
+
+                actual = siguiente;
+            }
+
+            _inicio = ordenada;
+            _fin = _inicio;
+
+            while (_fin != null && _fin.Siguiente != null)
+            {
+                _fin = _fin.Siguiente;
+            }
+        }
     }
 }
